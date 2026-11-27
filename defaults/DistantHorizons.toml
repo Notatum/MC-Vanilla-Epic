@@ -1,0 +1,33 @@
+[client.advanced.graphics.quality]
+lodChunkRenderDistanceRadius = 256
+horizontalQuality = "MEDIUM"
+maxHorizontalResolution = "BLOCK"
+verticalQuality = "HIGH"
+transparency = "COMPLETE"
+
+[client.advanced.graphics.fog]
+enableDhFog = false
+
+[client.advanced.autoUpdater]
+enableAutoUpdater = false
+enableSilentUpdates = false
+
+[common.worldGenerator]
+enableDistantGeneration = true
+generatorPlan = "SURFACE_THEN_CHUNKS"
+chunkGeneratorMode = "FEATURES"
+showGenerationProgress = "LOG"
+generationProgressDisplayIntervalInSeconds = 10
+
+[common.multiThreading]
+numberOfThreads = 4
+threadRunTimeRatio = "0.75"
+
+[server]
+maxGenerationRequestDistance = 4096
+maxSyncOnLoadRequestDistance = 4096
+generationRequestRateLimit = 20
+playerBandwidthLimit = 2048
+globalBandwidthLimit = 8192
+enableRealTimeUpdates = true
+synchronizeOnLoad = true

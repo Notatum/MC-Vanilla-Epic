@@ -1,0 +1,20 @@
+{
+  "hudStyle": "BORDERLESS",
+  "playerWidgetPosition": "CUSTOM",
+  "playerWidgetCustomX": 125,
+  "playerWidgetCustomY": 8,
+  "playerWidgetScale": 0.65,
+  "showPlayerWidget": true,
+  "showLyricsHud": true,
+  "renderIn3D": true,
+  "elytraFlightAssist": true,
+  "twoSided3D": true,
+  "textDistance3D": 20.0,
+  "textHeightOffset3D": 2.5,
+  "lyricsColorHex": 16777215,
+  "lyricsLineCount": 3,
+  "lyricsGlowEffect": true,
+  "showNextLinePreview": true,
+  "matchAlbumColor": true,
+  "autoHide": true
+}

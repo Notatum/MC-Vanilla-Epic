@@ -1,0 +1,5 @@
+*.download
+*.previous
+*.tmp
+.DS_Store
+updater/visuals/.build/

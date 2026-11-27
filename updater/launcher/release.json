@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "minecraft": "1.21.1",
+  "runtime": {
+    "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_windows_hotspot_21.0.13.1_2.zip",
+    "sha256": "e15ee1e54a5a3b38027a09cedfa87bc3348d7dd3ce50866dd3d9671d7fffc6c1"
+  },
+  "files": [
+    {
+      "name": "Launcher-Engine.ps1",
+      "path": "updater/launcher/Launcher-Engine.ps1",
+      "sha256": "bd59595125dffca39602c7e216cfd15a30fc68e14a8a1f7c80fa9b5c5130616b"
+    },
+    {
+      "name": "Launcher-Update.ps1",
+      "path": "updater/launcher/Launcher-Update.ps1",
+      "sha256": "cc9f7e5a302558a4154c8e7bdd8a13f298221ee5f80bcd22580d37694b3e141a"
+    },
+    {
+      "name": "AssetStore.cs",
+      "path": "updater/launcher/AssetStore.cs",
+      "sha256": "3b3cf7f3add759bc8e4fd27e9fff7f3a0b53c707c45e07a833f9ea2758f0a3a6"
+    },
+    {
+      "name": "CpuBudget.ps1",
+      "path": "updater/launcher/CpuBudget.ps1",
+      "sha256": "2d569c1384bf6ff4699afcc18c4df7a893533adbf0d328c5567041828971f9b5"
+    },
+    {
+      "name": "Launcher-Ui.cs",
+      "path": "updater/launcher/Launcher-Ui.cs",
+      "sha256": "520a1e11f62b610444b30df221453e5620dcea97a14cd6bdd6e8f3e79681b2b9"
+    },
+    {
+      "name": "Actualizar-Vanilla-Cliente.ps1",
+      "path": "updater/client/Actualizar-Vanilla-Cliente.ps1",
+      "sha256": "2b98b1e625aaa9765788f4b8245ecc8b54010b63608c9b6ed49e7da6d27a6318"
+    }
+  ],
+  "portableApplication": {
+    "path": "updater/launcher/Vanilla-Launcher.exe",
+    "sha256": "02bffee8cd6d9d19cec88f188642ee243b1e4e68362f171b25e7ae3e3022680b"
+  }
+}

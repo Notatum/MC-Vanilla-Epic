@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "release": "2026.11.27.1",
+  "minecraft": "1.21.1",
+  "fabric": "0.20.1",
+  "profile": "MC-Vanilla-Epic-1.21.1",
+  "serverPort": 25566,
+  "defaultServer": "127.0.0.1:25566",
+  "files": [
+    {
+      "project": "epicterrain",
+      "version": "0.1.4+mod",
+      "versionId": "fR0foOLP",
+      "path": "mods/epicterrain-0.1.4.jar",
+      "url": "https://cdn.modrinth.com/data/7qSJGSHp/versions/fR0foOLP/epicterrain-0.1.4.jar",
+      "sha256": "1811eab550c590fc8c1b421243c031cbadf5703d8c8db2752e6fb637ef4bda45",
+      "sha512": "5fb91cd073e57996ebd662ad8e2a92979d283a73cf526fc29aec313697fb84ba3f813d8a31a72656d08ed7d94b924c5cf71802836ba7a66e94ef59a8dafe64a3",
+      "size": 463739,
+      "side": "both"
+    },
+    {
+      "project": "streams-reflowing",
+      "version": "2.17.5",
+      "versionId": "rF5gb89d",
+      "path": "mods/StreamsReflowing-1.21.1-fabric-2.17.5.jar",
+      "url": "https://cdn.modrinth.com/data/oLS8HdJ1/versions/rF5gb89d/StreamsReflowing-1.21.1-fabric-2.17.5.jar",
+      "sha256": "b4e0803602371ebad0f4940a835461e81d564bd68a4a2584bbf6180ad0663fc6",
+      "sha512": "9764c09e88286a1aa3e5887db7adf669be1b03f1fcbec898d657ed85d5476fc8b027adbd76e98d4c0e7612760faccc0d04e95bd51db62929ad0de7d28219abd9",
+      "size": 3527322,
+      "side": "both"
+    },
+    {
+      "project": "worldgenfeaturefix",
+      "version": "1.0.1",
+      "versionId": "2n4SqU1X",
+      "path": "mods/worldgenfeaturefix-fabric-1.21-1.0.1.jar",
+      "url": "https://cdn.modrinth.com/data/w2O2In9c/versions/2n4SqU1X/worldgenfeaturefix-fabric-1.21-1.0.1.jar",
+      "sha256": "6057f0645ad0e38924cd65d70a7699133da4d8728136c1d1ffcf978945c389f1",
+      "sha512": "7650044f8daace7ee3dd2aef9e6ea0f552f524b4acb8437f266bacb70b78338bf0b06a54a657152c5e8f1631ba02bc989f21353b090359a046f3d4e9ae3817a7",
+      "size": 14376,
+      "side": "both"
+    },
+    {
+      "project": "fabric-api",
+      "version": "0.116.18+1.21.1",
+      "versionId": "5SwzqWUu",
+      "path": "mods/fabric-api-0.116.18+1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/5SwzqWUu/fabric-api-0.116.18%2B1.21.1.jar",
+      "sha256": "1cb46442dda6d3be9979a2619610eb1c1f6641cd7ed7cb3eec058589ce9eed46",
+      "sha512": "9f721c253ae2e9823cb548e8ec132c9928f80a65184e9b8dcfc489a8d632df20cbfea1e65ff8a4333bdb295c41fbe2228b43e4d41c7355d42ed4637a785840a1",
+      "size": 2453884,
+      "side": "both"
+    },
+    {
+      "project": "distanthorizons",
+      "version": "3.3.2-1.21.1",
+      "versionId": "Ez3cx7Yd",
+      "path": "mods/DistantHorizons-3.3.2-1.21.1-fabric-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/uCdwusMi/versions/Ez3cx7Yd/DistantHorizons-3.3.2-1.21.1-fabric-neoforge.jar",
+      "sha256": "cf63717e037bc2576933d63d11246b5f2f317f4cd5b6d4ea1ea077ad027e4a36",
+      "sha512": "758d9591bb63a7851d368b6439135ec35ceb3b22e35723fca26433c4069be87c4098a23e8fc590be61903ac92e6ae1e3e1adf5beb744e6226c1fe70dd1933011",
+      "size": 28224156,
+      "side": "both"
+    },
+    {
+      "project": "lyrics",
+      "version": "3.0.0",
+      "versionId": "OFSaQcN5",
+      "path": "mods/lyricsplus-3.0.0-1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/osdgU9Kf/versions/OFSaQcN5/lyricsplus-3.0.0-1.21.1.jar",
+      "sha256": "5fb127319b5c30249cbbd07ce49fbc8f8f19ad242b2d3aeb308b0d1f73a53b8d",
+      "sha512": "bedd7b21c95db0939ad40948de1d3772414f8c0551dbc600e7231de881ca74bcf99033f32f0d87dda1e863cad6061106bfe1b683343635d9064d164beadf21ce",
+      "size": 21715221,
+      "side": "client"
+    },
+    {
+      "project": "sodium",
+      "version": "mc1.21.1-0.8.13-fabric",
+      "versionId": "SMxNOGZ6",
+      "path": "mods/sodium-fabric-0.8.13+mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/SMxNOGZ6/sodium-fabric-0.8.13%2Bmc1.21.1.jar",
+      "sha256": "3d43c14985a4deb19c654aad3393b454cf57e1ebcbba86c4ae6a98dfc60eca2d",
+      "sha512": "8614a374593698069a80ac74de8cd9c28f3928d16819a0e0d6320b538e823f7e54e8be06d5ea5a9c268beb0e02073209d1f831a02dede851588b972367680853",
+      "size": 1574609,
+      "side": "client"
+    },
+    {
+      "project": "iris",
+      "version": "1.8.14-beta.1+1.21.1-fabric",
+      "versionId": "bAo1Qhte",
+      "path": "mods/iris-fabric-1.8.14-beta.1+mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/YL57xq9U/versions/bAo1Qhte/iris-fabric-1.8.14-beta.1%2Bmc1.21.1.jar",
+      "sha256": "0ceb694040b4628bf3fa02286cfe5f0db833195669ab07f8caa4001359763eff",
+      "sha512": "a7fbb629793c52f0be8b049f787cb598879239b1ad8e1de62e103c8b9efff140e3232b93ef1f14e505d262897d8cf9505b1126396429ad4056bff969c8674e52",
+      "size": 2791343,
+      "side": "client"
+    },
+    {
+      "project": "complementary-reimagined",
+      "version": "r5.6.1",
+      "versionId": "OfRF7dTR",
+      "path": "shaderpacks/ComplementaryReimagined_r5.6.1.zip",
+      "url": "https://cdn.modrinth.com/data/HVnmMxH1/versions/OfRF7dTR/ComplementaryReimagined_r5.6.1.zip",
+      "sha256": "33153747d25fbee470acb42ccf4f26b03cc551bb900d4c6d3389b5500dd84839",
+      "sha512": "01426ce261df8a4fa99366efe30e98656bac43ac8a71db1265edb0b49c5e4abb9ada09d6877a6c1d728244fde202f57118339d3a0503a1cbc8af88325c8d4f5a",
+      "size": 500696,
+      "side": "client"
+    },
+    {
+      "project": "vanilla-epic-visuals",
+      "version": "1.0.0",
+      "versionId": "own-1.0.0",
+      "path": "mods/vanilla-epic-visuals-1.0.0.jar",
+      "url": "https://raw.githubusercontent.com/Notatum/MC-Vanilla-Epic/main/updater/visuals/vanilla-epic-visuals-1.0.0.jar",
+      "sha256": "7fbc42a05389447ec86183cd337f65a3420019cdf564b76f02cc2e6897f7076c",
+      "size": 3416,
+      "side": "client",
+      "sourcePath": "updater/visuals/vanilla-epic-visuals-1.0.0.jar"
+    }
+  ],
+  "runtime": {
+    "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_windows_hotspot_21.0.13.1_2.zip",
+    "sha256": "e15ee1e54a5a3b38027a09cedfa87bc3348d7dd3ce50866dd3d9671d7fffc6c1"
+  },
+  "metadata": {
+    "minecraft.json": {
+      "path": "runtime/minecraft.json",
+      "sha256": "d94a7e684e809c8004ccb016ddca27957dd8f8898fc27605a628c97385abe845"
+    },
+    "fabric.json": {
+      "path": "runtime/fabric.json",
+      "sha256": "b4dc5a61d8e0ee6d2383f80c1827f6987215070c67d92c70b695de714de45019"
+    }
+  },
+  "serverLauncher": {
+    "url": "https://meta.fabricmc.net/v2/versions/loader/1.21.1/0.20.1/1.1.2/server/jar",
+    "sha256": "7638dc69ef2cecb27d1cff1a1b0a6e2c3ced7ece0000d584039a3f4e1386123c",
+    "installer": "1.1.2"
+  },
+  "defaults": [
+    {
+      "path": "config/DistantHorizons.toml",
+      "source": "defaults/DistantHorizons.toml",
+      "side": "both",
+      "sha256": "d8436a117aa424ba12a4c3f942ac3f7d2d32f8cee3f67211173af95d7e250007"
+    },
+    {
+      "path": "config/lyricsplus.json",
+      "source": "defaults/lyricsplus.json",
+      "side": "client",
+      "sha256": "63daaea19bbb854619041d572e4c45f6d378b67a61b848f86299aa77d1ac3e2e"
+    },
+    {
+      "path": "config/iris.properties",
+      "source": "defaults/iris.properties",
+      "side": "client",
+      "sha256": "1a9bc9b7e55b92bbd7979906cce5ddeeecb7bf29ba1d7e01d777f95d28412e9a"
+    },
+    {
+      "path": "shaderpacks/ComplementaryReimagined_r5.6.1.zip.txt",
+      "source": "defaults/shader-options.txt",
+      "side": "client",
+      "sha256": "2ca5a998ce48561f76529e90f1b6dc6d37d2e09150254dc069b38e7559b1c9a3"
+    }
+  ],
+  "defaultsRevision": "2026.11.27-horizonte-letras-6"
+}
