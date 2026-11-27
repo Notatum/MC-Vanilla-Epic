@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "release": "2026.11.27.1",
+  "release": "2026.11.27.2",
   "minecraft": "1.21.1",
   "fabric": "0.20.1",
   "profile": "MC-Vanilla-Epic-1.21.1",
@@ -116,6 +116,72 @@
       "size": 3416,
       "side": "client",
       "sourcePath": "updater/visuals/vanilla-epic-visuals-1.0.0.jar"
+    },
+    {
+      "project": "lithium",
+      "version": "mc1.21.1-0.15.4-fabric",
+      "versionId": "N08Z8wog",
+      "path": "mods/lithium-fabric-0.15.4+mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/N08Z8wog/lithium-fabric-0.15.4%2Bmc1.21.1.jar",
+      "sha256": "92329d98c57f5a22091a0adb509fdb1d60113a5602c708b799b13134bad13baa",
+      "sha512": "182064b00e6315e2255b857eaab8eb759e6b042ebd4cc8b855ff0d93f875a5a7188fac49f878d7b29d4ef7e6b6341190ad7f6f6f39f4a6d2c62003468b08e4c6",
+      "size": 797454,
+      "side": "both"
+    },
+    {
+      "project": "ferrite-core",
+      "version": "7.0.3-fabric",
+      "versionId": "sOzRw3CG",
+      "path": "mods/ferritecore-7.0.3-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/sOzRw3CG/ferritecore-7.0.3-fabric.jar",
+      "sha256": "98c3ab1d5aab8f14b5d082d3f1a467727fd335f02d124555c94339761c4c18f2",
+      "sha512": "3ad31620fac4ff44327dc7dedbe162b2d978f3f246dc16255a6e400ce9592a0d326fe36a626f3c1bf30a11f813093cbb4dcc107af039cff724d0cdf648541fdf",
+      "size": 123450,
+      "side": "both"
+    },
+    {
+      "project": "immediatelyfast",
+      "version": "1.6.15+1.21.1-fabric",
+      "versionId": "aLnBqxFW",
+      "path": "mods/ImmediatelyFast-Fabric-1.6.15+1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/aLnBqxFW/ImmediatelyFast-Fabric-1.6.15%2B1.21.1.jar",
+      "sha256": "9c391f0864caf9083cac98e44b1ab6235e45fbf340efda5ba75e0a21929d05d5",
+      "sha512": "d4ac2d574d80000cd59b0b362706a6f86778bfc717748dca854f05ee8d09ce158738488e58c6b8ee05d5e54017f05b6c66c3bcaa3fa357d38cbfd75893dda9f4",
+      "size": 342235,
+      "side": "client"
+    },
+    {
+      "project": "entityculling",
+      "version": "1.12.2",
+      "versionId": "sbniofKw",
+      "path": "mods/entityculling-fabric-1.12.2-mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/sbniofKw/entityculling-fabric-1.12.2-mc1.21.1.jar",
+      "sha256": "6fb781713b49dfeabad53fdd40c83272bd3b97c42ee22572ed8b97fd0bb6c8d9",
+      "sha512": "e88dea7a28acf99b4b7204a5858bf242449e2d614ccbc999a529cc3ba0b3e43c0d0774348ca92d3a1cbb528af8fa7b55f16410013966e02a9b56b82002a37179",
+      "size": 1533920,
+      "side": "client"
+    },
+    {
+      "project": "noisium",
+      "version": "2.3.0+mc1.21-1.21.1",
+      "versionId": "4sGQgiu2",
+      "path": "mods/noisium-fabric-2.3.0+mc1.21-1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/KuNKN7d2/versions/4sGQgiu2/noisium-fabric-2.3.0%2Bmc1.21-1.21.1.jar",
+      "sha256": "c32c163861e936b7786995ebe1209eb7a4c6e7bb493e7cc75747ddac3340cf85",
+      "sha512": "606ba78cf7f30d99e417c96aa042f600c1b626ed9c783919496d139de650013f1434fcf93545782e3889660322837ce6e85530d9e1a5cc20f9ad161357ede43e",
+      "size": 216183,
+      "side": "server"
+    },
+    {
+      "project": "chunky",
+      "version": "1.4.23",
+      "versionId": "RVFHfo1D",
+      "path": "mods/Chunky-Fabric-1.4.23.jar",
+      "url": "https://cdn.modrinth.com/data/fALzjamp/versions/RVFHfo1D/Chunky-Fabric-1.4.23.jar",
+      "sha256": "3412b170247dde7351e0945d857e713bedf6fae05ab300aa74d06ffbde0ca07e",
+      "sha512": "02ca6af1ed31e9ebc51af20948a2afb670fe653c80aaeb990947caf6b655d6ab8eda3f1b64ef478633b67ef5d2fd0d1fe67e2107a4a522ef45fd1f183c9a6c9c",
+      "size": 342979,
+      "side": "server"
     }
   ],
   "runtime": {
@@ -142,7 +208,7 @@
       "path": "config/DistantHorizons.toml",
       "source": "defaults/DistantHorizons.toml",
       "side": "both",
-      "sha256": "d8436a117aa424ba12a4c3f942ac3f7d2d32f8cee3f67211173af95d7e250007"
+      "sha256": "2018e63b4e35f338cf341543115ce628356ed12e03ec9b452b24626aaa036d77"
     },
     {
       "path": "config/lyricsplus.json",
@@ -160,8 +226,8 @@
       "path": "shaderpacks/ComplementaryReimagined_r5.6.1.zip.txt",
       "source": "defaults/shader-options.txt",
       "side": "client",
-      "sha256": "2ca5a998ce48561f76529e90f1b6dc6d37d2e09150254dc069b38e7559b1c9a3"
+      "sha256": "a123cdc4fedcf25a305fe44396dcbd749d5a784b90646159c211f44447ab1cff"
     }
   ],
-  "defaultsRevision": "2026.11.27-horizonte-letras-6"
+  "defaultsRevision": "2026.11.27-rendimiento-1"
 }

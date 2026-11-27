@@ -4,6 +4,7 @@ horizontalQuality = "MEDIUM"
 maxHorizontalResolution = "BLOCK"
 verticalQuality = "HIGH"
 transparency = "COMPLETE"
+lodBiomeBlending = 1
 
 [client.advanced.graphics.fog]
 enableDhFog = false
@@ -20,13 +21,14 @@ showGenerationProgress = "LOG"
 generationProgressDisplayIntervalInSeconds = 10
 
 [common.multiThreading]
-numberOfThreads = 4
-threadRunTimeRatio = "0.75"
+numberOfThreads = 3
+threadRunTimeRatio = "0.65"
 
 [server]
-maxGenerationRequestDistance = 4096
-maxSyncOnLoadRequestDistance = 4096
-generationRequestRateLimit = 20
+maxGenerationRequestDistance = 320
+maxSyncOnLoadRequestDistance = 320
+generationRequestRateLimit = 16
+syncOnLoadRateLimit = 32
 playerBandwidthLimit = 2048
 globalBandwidthLimit = 8192
 enableRealTimeUpdates = true

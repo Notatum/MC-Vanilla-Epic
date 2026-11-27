@@ -16,9 +16,17 @@ La instancia se guarda en `%LOCALAPPDATA%\VanillaLauncher`. El launcher permite 
 
 - **Distant Horizons**, en ambos lados, permite enviar al cliente terreno lejano simplificado. El radio configurado es **256 chunks / 4096 bloques**, además del terreno cercano normal.
 - Los LOD se generan y descargan progresivamente. La distancia elegida no significa que un mundo nuevo tenga todo su horizonte calculado al primer segundo; los datos se guardan para próximas sesiones.
-- **Iris + Sodium + Complementary Reimagined** proporcionan iluminación, agua y nubes. Se incluye un perfil HIGH; podés cambiarlo desde las opciones de shaders de Minecraft.
+- **Iris + Sodium + Complementary Reimagined** proporcionan iluminación, agua y nubes. El perfil de rendimiento usa sombras a 128 bloques y reflejos de bloques más livianos. Podés ajustar el perfil desde las opciones de shaders de Minecraft.
 - La distancia de detalle completo y la distancia de Distant Horizons son ajustes diferentes. Aumentar solo los chunks normales exige mucho más trabajo al servidor.
 - Las capturas y el reel son una referencia estética: su semilla, construcciones, cámara y ajustes originales no estaban disponibles.
+
+## Rendimiento
+
+El cliente suma ImmediatelyFast para agrupar trabajo de renderizado y Entity Culling para omitir entidades ocultas. Lithium optimiza la lógica del juego y FerriteCore reduce el uso de memoria en ambos lados. El servidor usa Noisium para la generación de terreno y Chunky para preparar zonas antes de explorarlas.
+
+Distant Horizons usa tres hilos con un presupuesto del 65 % por hilo. El servidor limita simultáneamente las solicitudes de generación y sincronización para reducir la competencia con los ticks. El radio visible sigue configurado en 256 chunks. La carga del horizonte nuevo es progresiva.
+
+Para preparar terreno en el servidor, el comando `chunky start minecraft:overworld square 0 0 512` genera los chunks de un cuadrado de radio 512 bloques alrededor del origen. Se puede consultar con `chunky progress` y pausar con `chunky pause`. Programá estas tareas cuando el servidor esté vacío. La generación y sincronización del horizonte de Distant Horizons sigue su propio proceso. [Comandos de Chunky](https://github.com/pop4959/Chunky/wiki/Commands)
 
 ## Música y letras
 
@@ -59,6 +67,9 @@ Los identificadores de versión, URLs y hashes exactos están en [pack.json](pac
 | Distant Horizons | 3.3.2 |
 | Sodium / Iris | 0.8.13 / 1.8.14-beta.1 |
 | Complementary Reimagined | r5.6.1 |
+| ImmediatelyFast / Entity Culling | 1.6.15 / 1.12.2 |
+| Lithium / FerriteCore | 0.15.4 / 7.0.3 |
+| Noisium / Chunky | 2.3.0 / 1.4.23 |
 | LyricsPlus | 3.0.0 |
 | Vanilla Epic - Letras 3D | 1.0.0 |
 
@@ -67,6 +78,8 @@ Epic Terrain anuncia hasta 1.21.4, pero la combinación probada con Streams en N
 ## Fuentes de los componentes
 
 [Epic Terrain](https://modrinth.com/datapack/epicterrain), [Streams Reflowing](https://modrinth.com/mod/streams-reflowing), [WorldgenFeatureFix](https://modrinth.com/mod/worldgenfeaturefix), [Fabric API](https://modrinth.com/mod/fabric-api), [Distant Horizons](https://modrinth.com/mod/distanthorizons), [Sodium](https://modrinth.com/mod/sodium), [Iris](https://modrinth.com/mod/iris), [Complementary Reimagined](https://modrinth.com/shader/complementary-reimagined) y [LyricsPlus](https://modrinth.com/mod/lyrics).
+
+[ImmediatelyFast](https://modrinth.com/mod/immediatelyfast), [Entity Culling](https://modrinth.com/mod/entityculling), [Lithium](https://modrinth.com/mod/lithium), [FerriteCore](https://modrinth.com/mod/ferrite-core), [Noisium](https://modrinth.com/mod/noisium/version/4sGQgiu2) y [Chunky](https://modrinth.com/mod/chunky).
 
 Cada componente conserva la licencia y autoría de su proyecto. Los JAR/ZIP de terceros se obtienen por sus URLs oficiales, sin volver a alojarlos en este repositorio.
 

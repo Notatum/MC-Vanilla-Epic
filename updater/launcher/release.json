@@ -35,7 +35,7 @@
     {
       "name": "Actualizar-Vanilla-Cliente.ps1",
       "path": "updater/client/Actualizar-Vanilla-Cliente.ps1",
-      "sha256": "2b98b1e625aaa9765788f4b8245ecc8b54010b63608c9b6ed49e7da6d27a6318"
+      "sha256": "d19cd81ed5a98066387d12f586fc1ec53c7ababee81172f76c7c886bfc19aba8"
     }
   ],
   "portableApplication": {

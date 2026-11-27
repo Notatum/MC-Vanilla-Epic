@@ -61,7 +61,8 @@ try {
     $statePath=Join-Path $root '.vanilla-client-release.json'
     $previous=$null
     if(Test-Path -LiteralPath $statePath){$previous=Get-Content -Raw -Encoding UTF8 -LiteralPath $statePath | ConvertFrom-Json}
-    $entries=@($pack.files | Where-Object {$Side -eq 'Client' -or $_.side -eq 'both'})
+    $includedSides=@('both',$Side.ToLowerInvariant())
+    $entries=@($pack.files | Where-Object {$_.side -in $includedSides})
     $paths=@{};$prepared=[Collections.Generic.List[object]]::new()
     foreach($entry in $entries){
         if($entry.path -notmatch '^(mods/[A-Za-z0-9_.+() -]+\.jar|shaderpacks/[A-Za-z0-9_.+() -]+\.zip)$' -or $entry.sha256 -notmatch '^[a-f0-9]{64}$' -or $paths.ContainsKey($entry.path)){throw 'Archivo o hash inválido en el pack.'}
@@ -82,7 +83,7 @@ try {
     }
     $defaultsHashes=@{}
     foreach($entry in $pack.defaults){
-        if($Side -eq 'Server' -and $entry.side -eq 'client'){continue}
+        if($entry.side -notin $includedSides){continue}
         if($entry.path -notmatch '^(config/[A-Za-z0-9_.-]+\.(toml|json|properties)|shaderpacks/[A-Za-z0-9_.+() -]+\.zip\.txt)$' -or $entry.sha256 -notmatch '^[a-f0-9]{64}$'){throw 'Configuración predeterminada inválida.'}
         $target=Child $root $entry.path
         $defaultsHashes[$entry.path]=$entry.sha256
