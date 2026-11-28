@@ -1,6 +1,6 @@
 # Vanilla Epic
 
-Cliente independiente para Minecraft Java **1.21.1 / Fabric 0.20.1**, con terreno de Epic Terrain, ríos de Streams Reflowing, horizonte lejano, shaders y letras de música en 3D.
+Cliente independiente para Minecraft Java **1.21.1 / Fabric 0.20.1**, con terreno de Epic Terrain, ríos de Streams Reflowing, horizonte lejano, shaders, letras sincronizadas y animaciones de vuelo.
 
 ## Jugar
 
@@ -30,9 +30,9 @@ Para preparar terreno en el servidor, el comando `chunky start minecraft:overwor
 
 ## Música y letras
 
-**LyricsPlus** toma la música del reproductor del escritorio y busca letras sincronizadas en LRCLIB. El modo 3D y la asistencia durante el vuelo con élitros vienen activados. No incluye canciones ni inicia sesión en una cuenta musical.
+**LyricsPlus** toma la música del reproductor del escritorio y busca letras sincronizadas en LRCLIB. El modo de letras cinematográficas se activa desde la opción **3D** de LyricsPlus.
 
-El pack añade **Vanilla Epic - Letras 3D**, un módulo propio que registra el renderizado de texto en el mundo. Completa esa función en el archivo de LyricsPlus para1.21.1, que guarda el ajuste3D pero únicamente registra el HUD. Usa sus interfaces públicas de música y letras; no modifica el JAR original. La fuente está en `updater/visuals/LyricsWorld.java`.
+**Vanilla Epic - Letras y Vuelo** dibuja los versos en negrita con degradados y contorno. Cada verso entra con un desplazamiento y un fundido de 340 ms. Después conserva su posición y tamaño en pantalla hasta el cambio de verso, también al girar o volar. Las líneas largas se ajustan al ancho de la pantalla. El módulo usa las interfaces públicas de LyricsPlus para leer la música y los versos. Su código está en `updater/visuals/`.
 
 Reproducí música en Spotify, YouTube Music u otro reproductor compatible con los controles multimedia de Windows. En Minecraft:
 
@@ -44,6 +44,12 @@ Reproducí música en Spotify, YouTube Music u otro reproductor compatible con l
 | Barra invertida | Reproducir o pausar |
 
 Las teclas se pueden cambiar en Controles. La letra depende de que el reproductor publique la canción y de que LRCLIB tenga esa versión de la canción.
+
+## Vuelo con élitros
+
+El personaje se inclina al cambiar de dirección y las alas se abren y flexionan durante el planeo. Al despegar en primera persona, la cámara pasa a la vista trasera. Vuelve a primera persona cuando termina el planeo. Si cambiás de vista con **F5**, tu elección se mantiene durante ese vuelo. Podés desactivar el cambio automático con `autoThirdPersonOnGlide=false` en `config/vanilla-epic-visuals.properties`.
+
+El módulo aplica estas animaciones en el cliente. Los controles y la física de Minecraft se conservan.
 
 ## Actualizaciones
 
@@ -71,7 +77,7 @@ Los identificadores de versión, URLs y hashes exactos están en [pack.json](pac
 | Lithium / FerriteCore | 0.15.4 / 7.0.3 |
 | Noisium / Chunky | 2.3.0 / 1.4.23 |
 | LyricsPlus | 3.0.0 |
-| Vanilla Epic - Letras 3D | 1.0.0 |
+| Vanilla Epic - Letras y Vuelo | 1.1.0 |
 
 Epic Terrain anuncia hasta 1.21.4, pero la combinación probada con Streams en NeoForge 1.21.4 falla en FlowingFluidMixin. El archivo de LyricsPlus para esta rama también declara un límite real de 1.21.1 en sus metadatos. Se conserva Minecraft 1.21.1 para esta combinación.
 

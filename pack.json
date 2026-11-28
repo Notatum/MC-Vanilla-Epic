@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "release": "2026.11.27.2",
+  "release": "2026.11.28.1",
   "minecraft": "1.21.1",
   "fabric": "0.20.1",
   "profile": "MC-Vanilla-Epic-1.21.1",
@@ -107,17 +107,6 @@
       "side": "client"
     },
     {
-      "project": "vanilla-epic-visuals",
-      "version": "1.0.0",
-      "versionId": "own-1.0.0",
-      "path": "mods/vanilla-epic-visuals-1.0.0.jar",
-      "url": "https://raw.githubusercontent.com/Notatum/MC-Vanilla-Epic/main/updater/visuals/vanilla-epic-visuals-1.0.0.jar",
-      "sha256": "7fbc42a05389447ec86183cd337f65a3420019cdf564b76f02cc2e6897f7076c",
-      "size": 3416,
-      "side": "client",
-      "sourcePath": "updater/visuals/vanilla-epic-visuals-1.0.0.jar"
-    },
-    {
       "project": "lithium",
       "version": "mc1.21.1-0.15.4-fabric",
       "versionId": "N08Z8wog",
@@ -182,6 +171,17 @@
       "sha512": "02ca6af1ed31e9ebc51af20948a2afb670fe653c80aaeb990947caf6b655d6ab8eda3f1b64ef478633b67ef5d2fd0d1fe67e2107a4a522ef45fd1f183c9a6c9c",
       "size": 342979,
       "side": "server"
+    },
+    {
+      "project": "vanilla-epic-visuals",
+      "version": "1.1.0",
+      "versionId": "own-1.1.0",
+      "path": "mods/vanilla-epic-visuals-1.1.0.jar",
+      "url": "https://raw.githubusercontent.com/Notatum/MC-Vanilla-Epic/main/updater/visuals/vanilla-epic-visuals-1.1.0.jar",
+      "sha256": "223c2ed99db4e2ba245b98ce61e669cf7a7c045cbdcdc8bab7bf0af5d23d1c25",
+      "size": 14188,
+      "side": "client",
+      "sourcePath": "updater/visuals/vanilla-epic-visuals-1.1.0.jar"
     }
   ],
   "runtime": {
