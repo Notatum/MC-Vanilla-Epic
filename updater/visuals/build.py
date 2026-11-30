@@ -35,7 +35,7 @@ with tempfile.TemporaryDirectory(dir=build_root) as directory:
     metadata = {
         'schemaVersion': 1, 'id': 'vanilla_epic_visuals', 'version': args.version,
         'name': 'Vanilla Epic - Letras y Vuelo', 'environment': 'client',
-        'description': 'Letras fijas con transiciones de color y animaciones de vuelo con élitros.',
+        'description': 'Letras 3D ancladas al terreno y animaciones de vuelo.',
         'entrypoints': {'client': ['local.vanillaepic.visuals.LyricsWorld']},
         'mixins': ['vanilla-epic-visuals.mixins.json'],
         'depends': {'fabricloader': '>=0.16.9', 'fabric-api': '*', 'minecraft': '1.21.1', 'java': '>=21', 'lyricsplus': '>=3.0.0'},
@@ -57,7 +57,8 @@ with tempfile.TemporaryDirectory(dir=build_root) as directory:
             archive.writestr(entry, content, zipfile.ZIP_DEFLATED)
     # Published versions stay immutable so older pinned manifests keep working.
     relative = output.relative_to(PACK).as_posix()
-    published = subprocess.run(['git', 'show', 'HEAD:' + relative], cwd=PACK, capture_output=True)
+    published = subprocess.run(['git', '-c', f'safe.directory={PACK.as_posix()}', 'show', 'HEAD:' + relative],
+                               cwd=PACK, capture_output=True)
     if published.returncode == 0 and published.stdout != staged_jar.read_bytes():
         raise SystemExit('Use a new --version to change a published artifact.')
     shutil.copy2(staged_jar, output)

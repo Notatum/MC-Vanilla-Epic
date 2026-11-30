@@ -32,7 +32,7 @@ Para preparar terreno en el servidor, el comando `chunky start minecraft:overwor
 
 **LyricsPlus** toma la música del reproductor del escritorio y busca letras sincronizadas en LRCLIB. El modo de letras cinematográficas se activa desde la opción **3D** de LyricsPlus.
 
-**Vanilla Epic - Letras y Vuelo** dibuja los versos en negrita con degradados y contorno. Cada verso entra con un desplazamiento y un fundido de 340 ms. Después conserva su posición y tamaño en pantalla hasta el cambio de verso, también al girar o volar. Las líneas largas se ajustan al ancho de la pantalla. El módulo usa las interfaces públicas de LyricsPlus para leer la música y los versos. Su código está en `updater/visuals/`.
+**Vanilla Epic - Letras y Vuelo** coloca cada verso en 3D sobre el terreno que tenés por delante. La letra aparece con un degradado, sombra y una transición breve. Su punto en el mundo queda fijo hasta el verso siguiente. La perspectiva cambia al caminar o girar, y los bloques pueden tapar el texto. El cliente dibuja las letras de tu reproductor local. Su código está en `updater/visuals/`.
 
 Reproducí música en Spotify, YouTube Music u otro reproductor compatible con los controles multimedia de Windows. En Minecraft:
 
@@ -77,7 +77,7 @@ Los identificadores de versión, URLs y hashes exactos están en [pack.json](pac
 | Lithium / FerriteCore | 0.15.4 / 7.0.3 |
 | Noisium / Chunky | 2.3.0 / 1.4.23 |
 | LyricsPlus | 3.0.0 |
-| Vanilla Epic - Letras y Vuelo | 1.1.0 |
+| Vanilla Epic - Letras y Vuelo | 1.2.0 |
 
 Epic Terrain anuncia hasta 1.21.4, pero la combinación probada con Streams en NeoForge 1.21.4 falla en FlowingFluidMixin. El archivo de LyricsPlus para esta rama también declara un límite real de 1.21.1 en sus metadatos. Se conserva Minecraft 1.21.1 para esta combinación.
 

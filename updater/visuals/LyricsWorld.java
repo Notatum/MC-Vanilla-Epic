@@ -6,183 +6,224 @@ import com.lyricsplus.lyrics.LyricsManager;
 import com.lyricsplus.media.MediaManager;
 import com.lyricsplus.media.TrackInfo;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.minecraft.class_1299;
+import net.minecraft.class_239;
+import net.minecraft.class_243;
+import net.minecraft.class_2487;
+import net.minecraft.class_2509;
 import net.minecraft.class_2561;
 import net.minecraft.class_2583;
+import net.minecraft.class_2902;
 import net.minecraft.class_310;
-import net.minecraft.class_327;
-import net.minecraft.class_332;
-import net.minecraft.class_4587;
-import net.minecraft.class_5481;
+import net.minecraft.class_3959;
+import net.minecraft.class_4590;
+import net.minecraft.class_5250;
+import net.minecraft.class_638;
+import net.minecraft.class_8113.class_8123;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Objects;
 
-/** A caption moves into place on a new lyric cue and then holds its screen position. */
+/** One client-side text display per lyric cue, placed on loaded terrain. */
 public final class LyricsWorld implements ClientModInitializer {
-    private static final float BASE_SCALE = 1.92f;
-    private static final long ENTRANCE_NS = 340_000_000L;
     private static final int[][] PALETTE = {
-        {0x37E8B6, 0x7CBFFF},
-        {0xFFCF66, 0xFF849C},
-        {0xBD9AFF, 0xFF9ADE},
-        {0x66C9FF, 0xB2FF9B},
+        {0x37E8B6, 0x7CBFFF}, {0xFFCF66, 0xFF849C},
+        {0xBD9AFF, 0xFF9ADE}, {0x66C9FF, 0xB2FF9B},
     };
+    private static final int WRAP_WIDTH = 183;
 
-    private record Glyph(class_2583 style, int codePoint) {}
-    private record Row(class_5481 plain, class_5481 colored, int width) {}
-    private record Layout(int screenWidth, int screenHeight, float requestedScale,
-                          class_327 font, float scale, List<Row> rows) {}
+    private record Placement(class_243 position, float scale) {}
 
+    private class_638 world;
     private String trackKey;
     private LyricLine activeCue;
     private long playbackPosition;
-    private long enteredAt;
-    private int paletteIndex;
-    private Layout layout;
+    private Placement placement;
+    private class_2561 caption;
+    private VerseDisplay display;
+    private boolean animateNextTick;
     private boolean reported;
 
     @Override
     public void onInitializeClient() {
-        HudRenderCallback.EVENT.register((draw, counter) -> render(draw));
+        ClientTickEvents.END_CLIENT_TICK.register(this::tick);
         FlightCamera.install();
-        System.out.println("VANILLA_LYRICS|STABLE_CAPTIONS_REGISTERED");
     }
 
-    private void render(class_332 draw) {
-        class_310 client = class_310.method_1551();
+    private void tick(class_310 client) {
+        if (world != client.field_1687) {
+            clearCue();
+            world = client.field_1687;
+        }
         LyricsConfig config = LyricsConfig.getInstance();
-        if (client.field_1687 == null || client.field_1724 == null || !config.renderIn3D || !config.showLyricsHud) return;
-        if (config.autoHideInScreens && client.field_1755 != null) return;
-
-        TrackInfo track = MediaManager.getInstance().getCurrentTrack();
-        if (track == null || !track.isValidTrack()) {
-            trackKey = null;
-            activeCue = null;
-            layout = null;
+        if (world == null || client.field_1724 == null || !config.renderIn3D || !config.showLyricsHud) {
+            clearCue();
             return;
         }
-        if (config.autoHide && !track.isPlaying()) return;
+        TrackInfo track = MediaManager.getInstance().getCurrentTrack();
+        if (track == null || !track.isValidTrack()) {
+            clearCue();
+            return;
+        }
+        if ((config.autoHide && !track.isPlaying()) || (config.autoHideInScreens && client.field_1755 != null)) {
+            removeDisplay();
+            return;
+        }
 
         LyricsManager manager = LyricsManager.getInstance();
-        if (!manager.hasLyrics()) return;
         String key = track.getTrackKey();
         boolean sameTrack = Objects.equals(trackKey, key);
         long position = track.getCurrentEstimatedPositionMs(config.timeOffsetMs);
-        // Ignore small desktop media polling corrections. A seek selects another cue.
-        if (sameTrack && position < playbackPosition && playbackPosition - position < 160) {
-            position = playbackPosition;
-        }
+        if (sameTrack && position < playbackPosition && playbackPosition - position < 160) position = playbackPosition;
         playbackPosition = position;
-        LyricLine cue = manager.getCurrentLine(position);
-        long now = System.nanoTime();
+        LyricLine cue = manager.hasLyrics() ? manager.getCurrentLine(position) : null;
         if (!sameTrack || !Objects.equals(activeCue, cue)) {
+            clearCue();
             trackKey = key;
             activeCue = cue;
-            layout = null;
-            enteredAt = now;
-            if (cue != null) paletteIndex = Math.floorMod(manager.getLyrics().indexOf(cue), PALETTE.length);
+            if (cue != null && !cue.text().isBlank()) {
+                int index = Math.floorMod(manager.getLyrics().indexOf(cue), PALETTE.length);
+                caption = coloredText(cue.text(), PALETTE[index]);
+            }
         }
-        if (cue == null || cue.text().isBlank()) return;
-
-        int width = draw.method_51421();
-        int height = draw.method_51443();
-        float requestedScale = Float.isFinite(config.lyricsScale) ? config.lyricsScale : 1;
-        if (layout == null || layout.screenWidth != width || layout.screenHeight != height
-                || layout.requestedScale != requestedScale || layout.font != client.field_1772) {
-            layout = makeLayout(client.field_1772, cue.text(), width, height, requestedScale);
+        if (caption == null) return;
+        if (display != null) {
+            if (animateNextTick) {
+                display.configure(false, true);
+                animateNextTick = false;
+            }
+            return;
         }
 
-        float progress = config.smoothLyricTransition ? Math.min(1f, (float)(now - enteredAt) / ENTRANCE_NS) : 1f;
-        float remaining = 1f - progress;
-        float slide = 11f * remaining * remaining * remaining;
-        int opacity = Math.round(255f * (1f - remaining * remaining));
-        if (opacity < 4) return;
-        drawCaption(draw, layout, slide, opacity, config.lyricsGlowEffect);
+        // On a new cue, pick its location once. A hidden caption returns to the same spot.
+        boolean newPlacement = placement == null;
+        if (newPlacement) placement = findTerrain(client, config);
+        if (placement == null) return;
+        boolean animate = newPlacement && config.smoothLyricTransition;
+        display = new VerseDisplay(world, placement, caption, config.lyricsGlowEffect || config.lyricsDropShadow, animate);
+        int id = -713_500;
+        while (world.method_8469(id) != null) id--;
+        display.method_5838(id);
+        world.method_53875(display);
+        animateNextTick = animate;
         if (!reported) {
-            System.out.println("VANILLA_LYRICS|WORLD_TEXT_DRAWN");
+            System.out.println("VANILLA_LYRICS|TERRAIN_DISPLAY_CREATED");
             reported = true;
         }
     }
 
-    private Layout makeLayout(class_327 font, String words, int width, int height, float requestedScale) {
-        float scale = BASE_SCALE * Math.max(.65f, Math.min(1.5f, requestedScale));
-        class_2561 text = class_2561.method_43470(words).method_10862(class_2583.field_24360.method_10982(true));
-        float availableWidth = width * .84f;
-        List<class_5481> wrapped = font.method_1728(text, Math.max(16, (int)(availableWidth / scale)));
-        float availableHeight = height * .27f;
-        while (wrapped.size() * 11 * scale > availableHeight && scale > .60f) {
-            scale *= .88f;
-            wrapped = font.method_1728(text, Math.max(16, (int)(availableWidth / scale)));
+    private Placement findTerrain(class_310 client, LyricsConfig config) {
+        class_243 camera = client.field_1773.method_19418().method_19326();
+        class_243 look = client.field_1724.method_5828(1f);
+        double horizontal = Math.hypot(look.field_1352, look.field_1350);
+        if (horizontal < .01) return null;
+        double preferred = Math.clamp(config.textDistance3D, 16, 70);
+        if (!Double.isFinite(preferred)) preferred = 24;
+        if (client.field_1724.method_6128() && config.elytraFlightAssist) preferred = Math.max(preferred, 52);
+        double highestScore = Double.NEGATIVE_INFINITY;
+        Placement best = null;
+        for (double ahead : new double[]{preferred * .65, preferred, preferred + 16, preferred + 32, 88, 108}) {
+            int x = (int)Math.floor(camera.field_1352 + look.field_1352 / horizontal * ahead);
+            int z = (int)Math.floor(camera.field_1350 + look.field_1350 / horizontal * ahead);
+            if (!world.method_2935().method_12123(x >> 4, z >> 4)) continue;
+            int surface = world.method_8624(class_2902.class_2903.field_13202, x, z);
+            if (surface <= world.method_31607()) continue;
+            double baseY = surface + 1.35;
+            class_243 base = new class_243(x + .5, baseY, z + .5);
+            double distance = Math.sqrt(camera.method_1025(base));
+            float userScale = Float.isFinite(config.lyricsScale) ? Math.clamp(config.lyricsScale, .65f, 1.5f) : 1f;
+            float scale = (float)Math.clamp(distance * .245, 2.8, 28) * userScale;
+            class_243 center = new class_243(base.field_1352, baseY + scale * .13, base.field_1350);
+            double score = center.method_1020(camera).method_1029().method_1026(look)
+                - .070 * Math.abs(ahead - preferred) / Math.max(24, preferred);
+            var sightLine = new class_3959(camera, center, class_3959.class_3960.field_23142,
+                class_3959.class_242.field_1348, client.field_1724);
+            if (world.method_17742(sightLine).method_17783() != class_239.class_240.field_1333) score -= .5;
+            if (score > highestScore) {
+                highestScore = score;
+                best = new Placement(base, scale);
+            }
         }
-        List<Row> rows = new ArrayList<>(wrapped.size());
-        for (class_5481 row : wrapped) {
-            rows.add(new Row(row, gradient(row, PALETTE[paletteIndex]), font.method_30880(row)));
-        }
-        return new Layout(width, height, requestedScale, font, scale, List.copyOf(rows));
+        return best;
     }
 
-    private static class_5481 gradient(class_5481 row, int[] colors) {
-        List<Glyph> glyphs = new ArrayList<>();
-        row.accept((index, style, codePoint) -> {
-            glyphs.add(new Glyph(style, codePoint));
-            return true;
-        });
-        List<Glyph> colored = new ArrayList<>(glyphs.size());
-        for (int i = 0; i < glyphs.size(); i++) {
-            Glyph glyph = glyphs.get(i);
-            float mix = (float)i / Math.max(1, glyphs.size() - 1);
-            int rgb = blend(colors[0], colors[1], mix);
-            colored.add(new Glyph(glyph.style.method_36139(rgb), glyph.codePoint));
-        }
-        return visitor -> {
-            for (int i = 0; i < colored.size(); i++) {
-                Glyph glyph = colored.get(i);
-                if (!visitor.accept(i, glyph.style, glyph.codePoint)) return false;
-            }
-            return true;
-        };
+    private void clearCue() {
+        removeDisplay();
+        trackKey = null;
+        activeCue = null;
+        placement = null;
+        caption = null;
     }
 
-    private static int blend(int first, int second, float mix) {
-        int color = 0;
-        for (int shift = 0; shift <= 16; shift += 8) {
-            int from = (first >>> shift) & 255;
-            int to = (second >>> shift) & 255;
-            color |= Math.round(from + (to - from) * mix) << shift;
+    private void removeDisplay() {
+        if (display != null) {
+            display.method_31472();
+            display = null;
         }
-        return color;
+        animateNextTick = false;
     }
 
-    private static void drawCaption(class_332 draw, Layout layout, float slide, int opacity, boolean glow) {
-        class_4587 matrices = draw.method_51448();
-        matrices.method_22903();
-        try {
-            matrices.method_22904(layout.screenWidth * .5f, layout.screenHeight * .33f + slide, 0);
-            matrices.method_22905(layout.scale, layout.scale, 1);
-            int startY = -(layout.rows.size() - 1) * 11 / 2;
-            if (glow) {
-                int outline = (Math.max(4, opacity * 4 / 5) << 24) | 0x121C36;
-                int y = startY;
-                for (Row row : layout.rows) {
-                    int x = -row.width / 2;
-                    draw.method_51430(layout.font, row.plain, x - 1, y, outline, false);
-                    draw.method_51430(layout.font, row.plain, x + 1, y, outline, false);
-                    draw.method_51430(layout.font, row.plain, x, y + 1, outline, false);
-                    y += 11;
-                }
-                // Text batches from render mods can reorder draws on a shared depth plane.
-                matrices.method_22904(0, 0, 1);
+    private static class_2561 coloredText(String words, int[] colors) {
+        class_5250 result = class_2561.method_43470("");
+        class_2583 bold = class_2583.field_24360.method_10982(true);
+        int[] points = words.codePoints().toArray();
+        for (int i = 0; i < points.length; i++) {
+            float part = (float)i / Math.max(1, points.length - 1);
+            int rgb = 0;
+            for (int shift = 0; shift <= 16; shift += 8) {
+                int from = (colors[0] >>> shift) & 255;
+                int to = (colors[1] >>> shift) & 255;
+                rgb |= Math.round(from + (to - from) * part) << shift;
             }
-            int y = startY;
-            for (Row row : layout.rows) {
-                draw.method_51430(layout.font, row.colored, -row.width / 2, y,
-                    (opacity << 24) | 0xFFFFFF, !glow);
-                y += 11;
+            result.method_10852(class_2561.method_43470(new String(Character.toChars(points[i])))
+                .method_10862(bold.method_36139(rgb)));
+        }
+        return result;
+    }
+
+    /** Vanilla's entity renderer supplies perspective, depth testing and shader integration. */
+    private static final class VerseDisplay extends class_8123 {
+        private final Placement placement;
+        private final class_2561 caption;
+        private final boolean shadow;
+
+        VerseDisplay(class_638 world, Placement placement, class_2561 caption, boolean shadow, boolean entrance) {
+            super(class_1299.field_42457, world);
+            this.placement = placement;
+            this.caption = caption;
+            this.shadow = shadow;
+            class_243 where = placement.position;
+            method_5808(where.field_1352, where.field_1351, where.field_1350, 0, 0);
+            configure(entrance, false);
+        }
+
+        void configure(boolean entrance, boolean interpolate) {
+            class_2487 data = new class_2487();
+            if (!interpolate) {
+                data.method_10582("text", class_2561.class_2562.method_10867(caption, method_5770().method_30349()));
+                data.method_10569("line_width", WRAP_WIDTH);
+                data.method_10569("background", 0);
+                data.method_10582("billboard", "center");
+                data.method_10548("view_range", 4f);
+                data.method_10548("width", WRAP_WIDTH * .025f * placement.scale);
+                data.method_10548("height", 1f * placement.scale);
+                class_2487 light = new class_2487();
+                light.method_10569("block", 15);
+                light.method_10569("sky", 15);
+                data.method_10566("brightness", light);
             }
-        } finally {
-            matrices.method_22909();
+            data.method_10582("alignment", "center");
+            data.method_10556("shadow", shadow);
+            data.method_10556("see_through", false);
+            data.method_10567("text_opacity", (byte)(entrance ? 45 : 255));
+            data.method_10569("interpolation_duration", interpolate ? 7 : 0);
+            data.method_10569("start_interpolation", 0);
+            class_4590 transform = new class_4590(new Vector3f(0, entrance ? -.70f : 0f, 0), null,
+                new Vector3f(placement.scale), new Quaternionf());
+            data.method_10566("transformation", class_4590.field_42532.encodeStart(class_2509.field_11560, transform).getOrThrow());
+            method_5749(data);
         }
     }
 }

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "release": "2026.11.28.1",
+  "release": "2026.11.30.1",
   "minecraft": "1.21.1",
   "fabric": "0.20.1",
   "profile": "MC-Vanilla-Epic-1.21.1",
@@ -174,14 +174,14 @@
     },
     {
       "project": "vanilla-epic-visuals",
-      "version": "1.1.0",
-      "versionId": "own-1.1.0",
-      "path": "mods/vanilla-epic-visuals-1.1.0.jar",
-      "url": "https://raw.githubusercontent.com/Notatum/MC-Vanilla-Epic/main/updater/visuals/vanilla-epic-visuals-1.1.0.jar",
-      "sha256": "223c2ed99db4e2ba245b98ce61e669cf7a7c045cbdcdc8bab7bf0af5d23d1c25",
-      "size": 14188,
+      "version": "1.2.0",
+      "versionId": "own-1.2.0",
+      "path": "mods/vanilla-epic-visuals-1.2.0.jar",
+      "url": "https://raw.githubusercontent.com/Notatum/MC-Vanilla-Epic/main/updater/visuals/vanilla-epic-visuals-1.2.0.jar",
+      "sha256": "9007e136f40bce6585bd942725278d8f0f4f0a4d46f19e145e68c04ca491e01e",
+      "size": 14812,
       "side": "client",
-      "sourcePath": "updater/visuals/vanilla-epic-visuals-1.1.0.jar"
+      "sourcePath": "updater/visuals/vanilla-epic-visuals-1.2.0.jar"
     }
   ],
   "runtime": {
